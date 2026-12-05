@@ -33,8 +33,8 @@ public class CustomerProfileAction extends Action
 	        if ( honeypot != null && ! honeypot.trim().isEmpty() ) 
 	        {
 	            // It's a bot! Silently drop or reject the request
-	            response.setStatus( HttpServletResponse.SC_BAD_REQUEST );
 	            System.out.println( "CustomerProfileAction.initialHit - Suspicious activity detected in honey pot" );
+	            response.setStatus( HttpServletResponse.SC_BAD_REQUEST );
 	            isFraudulentRequest = true;
 	        }
 
@@ -42,8 +42,8 @@ public class CustomerProfileAction extends Action
 	        String userAgent = request.getHeader("User-Agent");
 	        if (userAgent == null || userAgent.isEmpty() || StockManUtilities.isKnownBadBot( userAgent ) ) 
 	        {
-	            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
 	            System.out.println( "CustomerProfileAction.initialHit - user agent robot detected" );
+	            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
 	            isFraudulentRequest = true;
 	        }
 			
@@ -71,7 +71,7 @@ public class CustomerProfileAction extends Action
 	    	    // Invalidate the current session
 	    	    if ( session != null ) 
 	    	    {
-	    			System.out.println( "LogoutAction invalidate the session" );
+	    			System.out.println( "CustomerProfileAction - FRAUD: invalidate the session" );
 	    	        session.invalidate();
 	    	    }
 	        }
@@ -90,8 +90,8 @@ public class CustomerProfileAction extends Action
 				int sessionKey = ( int ) request.getSession().getAttribute( "NEW_CUSTOMER_KEY" );
 				if ( requestKey != sessionKey )
 				{
-		            response.setStatus( HttpServletResponse.SC_BAD_REQUEST );
 		            System.out.println( "CustomerProfileAction.addCustomerProfile - request key does not match session key.  Cross site attack." );
+		            response.setStatus( HttpServletResponse.SC_BAD_REQUEST );
 					isFraudulentRequest = true;
 				}
 				
@@ -100,8 +100,8 @@ public class CustomerProfileAction extends Action
 		        if ( honeypot != null && ! honeypot.trim().isEmpty() ) 
 		        {
 		            // It's a bot! Silently drop or reject the request
-		            response.setStatus( HttpServletResponse.SC_BAD_REQUEST );
 		            System.out.println( "CustomerProfileAction.addCustomerProfile - Suspicious activity detected in Honey Pot" );
+		            response.setStatus( HttpServletResponse.SC_BAD_REQUEST );
 		            isFraudulentRequest = true;
 		        }
 
@@ -109,8 +109,8 @@ public class CustomerProfileAction extends Action
 		        String userAgent = request.getHeader("User-Agent");
 		        if (userAgent == null || userAgent.isEmpty() || StockManUtilities.isKnownBadBot(userAgent) ) 
 		        {
-		            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
 		            System.out.println( "CustomerProfileAction.addCustomerProfile - User Agent robot detected" );
+		            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
 		            isFraudulentRequest = true;
 		        }
 				
@@ -226,7 +226,7 @@ public class CustomerProfileAction extends Action
 		    	    // Invalidate the current session
 		    	    if ( session != null ) 
 		    	    {
-		    			System.out.println( "LogoutAction invalidate the session" );
+		    			System.out.println( "CustomerProfileAction invalidate the session" );
 		    	        session.invalidate();
 		    	    }
 		        }

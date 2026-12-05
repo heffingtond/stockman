@@ -1,5 +1,9 @@
 package actions;
 
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.util.ArrayList;
 import java.util.Comparator;
 
@@ -21,6 +25,44 @@ public class FilterAction extends Action
 			UserBean user = ( UserBean ) request.getSession().getAttribute( "UserBean" );
 	
 			String buttonPressed =  request.getParameter( "FilterAction" );
+			if ( "testAi".equalsIgnoreCase( buttonPressed ) )
+			{
+				System.out.println( "TEST AI" );
+		        // Reads ANTHROPIC_API_KEY from the environment
+		        String apiKey = System.getenv("ANTHROPIC_API_KEY");
+
+		        String jsonPayload = """
+		                {
+		                    "model": "claude-sonnet-5-5",
+		                    "max_tokens": 1024,
+		                    "messages": [
+		                        {"role": "user", "content": "NVIDIA Corporation Finincial statistics for the past 12 months."}
+		                    ]
+		                }
+		                """;
+
+		        HttpClient client = HttpClient.newHttpClient();
+		        HttpRequest aiRequest = HttpRequest.newBuilder()
+		                .uri(URI.create("https://api.anthropic.com/v1/messages"))
+		                .header("x-api-key", apiKey)
+		                .header("anthropic-version", "2026-10-21")
+		                .header("content-type", "application/json")
+		                .POST(HttpRequest.BodyPublishers.ofString(jsonPayload))
+		                .build();
+
+		        HttpResponse<String> aiResponse = null;
+		        try
+		        {
+		        	aiResponse = client.send(aiRequest, HttpResponse.BodyHandlers.ofString());
+		        }
+		        catch( Exception e )
+		        {
+		        	e.printStackTrace();
+		        }
+		        System.out.println("Status: " + aiResponse.statusCode());
+		        System.out.println("Response: " + aiResponse.body());
+			}
+			else
 			if ( "runFilter".equalsIgnoreCase( buttonPressed ) )
 			{
 				String tickers = request.getParameter( "tickers" );
