@@ -223,7 +223,7 @@ public class StockManUtilities
             // 4. Set request headers (optional, but often necessary for content type, authorization, etc.)
             connection.setRequestProperty("Accept", "application/json");
 
-            if ( verificationCodeMethod == null )
+            if ( verificationCodeMethod == null || "NONE".equals( verificationCodeMethod ) )
             	verificationCodeMethod = "";
             if ( mobilePhone == null )
             	mobilePhone = "";
@@ -2176,7 +2176,7 @@ public class StockManUtilities
 		if ( user.getUserId().length() < 8 || user.getUserId().length() > 50 )
 			errors.add( "User ID must be 8 to 50 characters in length." );
 		
-//		if ( StockManUtilities.isEmpty( user.getVerificationCodeMethod() ) || "SELECT".equals( user.getVerificationCodeMethod() ) )
+//		if ( StockManUtilities.isEmpty( user.getVerificationCodeMethod() ) || "NONE".equals( user.getVerificationCodeMethod() ) )
 //			errors.add( "Please select a method for verification code delivery." );
 	}
 	

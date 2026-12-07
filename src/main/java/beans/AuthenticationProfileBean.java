@@ -9,6 +9,7 @@ public class AuthenticationProfileBean
 	private int organizationId;
 	private String userId;
 	private String textPassword;
+	private String textPassword2;
 	private String password;
 	private String salt;
 	private String firstName;
@@ -66,6 +67,16 @@ public class AuthenticationProfileBean
 		if ( textPassword != null )
 			textPassword = textPassword.trim();
 		this.textPassword = textPassword;
+	}
+	
+	public String getTextPassword2()
+	{
+		return textPassword2;
+	}
+
+	public void setTextPassword2(String textPassword2)
+	{
+		this.textPassword2 = textPassword2;
 	}
 
 	public String getPassword()

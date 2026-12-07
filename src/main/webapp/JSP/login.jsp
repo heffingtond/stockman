@@ -36,7 +36,8 @@
 			       	</c:if>
 			    </div>  
 				<p>
-	            ${requestScope.userMessage}<br>
+	            ${requestScope.userMessage}<br><br>
+	            
 	            </p>
 		        <form action="/stockman/StockManServlet" method="post">
 		            <label for="username">Username:</label>

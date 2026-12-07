@@ -10,6 +10,7 @@ import org.json.simple.parser.JSONParser;
 import beans.AuthenticationProfileBean;
 import beans.OrganizationBean;
 import beans.UserBean;
+import core.Constants;
 import core.StockManUtilities;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -49,6 +50,7 @@ public class CustomerProfileAction extends Action
 			
 	        if ( ! isFraudulentRequest )
 	        {
+				request.getSession().setAttribute( "VERIFICATION_METHODS", Constants.VERIFICATION_METHODS );
 				AuthenticationProfileBean newCustomerProfile = new AuthenticationProfileBean();
 				request.getSession().setAttribute( "NEW_CUSTOMER_PROFILE", newCustomerProfile );
 				SecureRandom secureRand = new SecureRandom();

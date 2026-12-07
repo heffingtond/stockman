@@ -50,10 +50,30 @@
 			<label for="userId">User ID:</label>
 		    <input type="text" id="userId" name="userId" value="${sessionScope.NEW_CUSTOMER_PROFILE.userId}" size="30" maxlength="128"><br>
 		    </p>
-		    <p>
-			<label for="textPassword">Password:</label>
-		    <input type="text" id="textPassword" name="textPassword" value="${sessionScope.NEW_CUSTOMER_PROFILE.textPassword}" size="30" maxlength="128"><br>
-		    </p>
+		    <br />
+			<div>
+				<label for="textPassword">Password:</label>
+			    <input type="password" id="textPassword" name="textPassword" value="${sessionScope.NEW_CUSTOMER_PROFILE.textPassword}" size="30" maxlength="128"  autocomplete="current-password">
+				<button type="button" id="togglePassword" aria-pressed="false" aria-controls="password">
+				Show
+				</button>
+			</div>
+			<script>
+				const passwordInput = document.getElementById('textPassword');
+				const toggleButton = document.getElementById('togglePassword');
+				
+				toggleButton.addEventListener('click', () => 
+				{
+					const isHidden = passwordInput.type === 'password';
+					    
+					// Toggle the input type
+					passwordInput.type = isHidden ? 'text' : 'password';
+					    
+					// Update button label and accessibility state
+					toggleButton.textContent = isHidden ? 'Hide' : 'Show';
+					toggleButton.setAttribute('aria-pressed', String(isHidden));
+				});
+			</script>	
 		    <p>
 			<label for="firstName">First Name:</label>
 		    <input type="text" id="firstName" name="firstName" value="${sessionScope.NEW_CUSTOMER_PROFILE.firstName}" size="50" maxlength="128"><br>
@@ -82,11 +102,10 @@
 			<label for="homePhone">Home Phone:</label>
 		    <input type="text" id="homePhone" name="homePhone" value="${sessionScope.NEW_CUSTOMER_PROFILE.homePhone}" size="12" maxlength="12"><br>
 		    </p>
-<!--
 		    <p>
 			<label for="verificationCodeMethod">Verification Code Method:</label>
 			<select name="verificationCodeMethod" id="verificationCodeMethod">
-				<option value="SELECT">SELECT</option>
+				<option value="NONE">NONE</option>
 				<c:forEach var="method" items="${sessionScope.VERIFICATION_METHODS}">
 					<c:if test="${sessionScope.NEW_CUSTOMER_PROFILE.verificationCodeMethod == method}">
 						<option selected value="${method}">${method}</option>
@@ -97,8 +116,6 @@
 				</c:forEach>
 			</select>
 		    </p>
--->
-
 	        <!-- HONEYPOT FIELD -->
 	        <div class="bot-field">
 	            <label for="website_confirm">Leave this field blank:</label>

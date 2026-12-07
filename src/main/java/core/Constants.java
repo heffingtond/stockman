@@ -87,7 +87,7 @@ public class Constants
 	public final static ArrayList<String> VERIFICATION_METHODS = new ArrayList<String>(); 
 	static
 	{
-		VERIFICATION_METHODS.add("TEXT");
+//		VERIFICATION_METHODS.add("TEXT");
 		VERIFICATION_METHODS.add("EMAIL");
 	}
 }

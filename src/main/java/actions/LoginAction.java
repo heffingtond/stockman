@@ -182,7 +182,7 @@ public class LoginAction extends Action
 			String newCodeResult = "NEW CODE FAILED";
 			String randomCode = null;
 			int authenticationProfileId = user.getLoginAuthenticationProfile().getAuthenticationProfileId();
-			if ( verificationCodeMethod != null )
+			if ( verificationCodeMethod != null && ! "NONE".equals( verificationCodeMethod ) )
 			{
 				String newVarificationCodeResultJson = StockManUtilities.getNewVerificationCode( authenticationProfileId, 
 						                                                                         verificationCodeMethod,
